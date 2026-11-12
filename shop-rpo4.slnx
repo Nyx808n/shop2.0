@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="shop-rpo4.vcxproj" />
+  <Project Path="shop-rpo4.vcxproj" Id="eeee3ce4-0f78-4e1f-b48e-f66d57639d2e" />
 </Solution>

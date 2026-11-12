@@ -144,6 +144,7 @@
     <ClCompile Include="Authorization.cpp" />
     <ClCompile Include="ServiceFunctions.cpp" />
     <ClCompile Include="shop-rpo4.cpp" />
+    <ClCompile Include="Storage.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Accounts.hpp" />
