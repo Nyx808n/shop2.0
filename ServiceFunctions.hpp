@@ -7,6 +7,8 @@
 
 void GetLine(std::wstring& str);
 
+bool IsNumber(const std::wstring& str);
+
 inline void Err() {
 	std::wcout << L"Некорректный ввод\n\n";
 	Sleep(1500);

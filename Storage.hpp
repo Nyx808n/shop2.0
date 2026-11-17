@@ -11,10 +11,15 @@ extern size_t* countArr;
 extern double* priceArr;
 
 extern bool IsStorageCreated;
+extern size_t maxStorageSize;
+extern size_t currentStorageSize;
 
+extern double maxPrice;
 void CreateStorage(int mode = 0);
 void ShowStorage(int mode = 0);
 void AddProduct();
-
+void RemoveProduct();
+void ChangePrice();
+void ChangeStorage();
 
 #endif //!_STORAGE_HPP_
