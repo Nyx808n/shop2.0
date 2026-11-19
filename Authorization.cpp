@@ -35,7 +35,7 @@ bool Login()
 
 	while (true) {
 		system("cls");
-		std::wcout << L"\n\n\n\t\t\tДобро пожаловать!\n\n\t\t\tPicture\n\n\n";
+		std::wcout << L"\n\n\t\t\tДобро пожаловать!\n\n\t\t\t    Picture\n\n\n";
 		std::wcout << L"Введите логин или \"exit\" для выхода: ";
 		GetLine(login);
 		if (login == L"exit" || login == L"Exit") {
@@ -68,6 +68,7 @@ void SuperAdminMenu() {
 	while (true) {
 		system("cls");
 
+		std::wcout << L"\n\t\t\tГлавное меню\n\n";
 		std::wcout << L"1 - начать продажу\n";
 		std::wcout << L"2 - показать склад\n";
 		std::wcout << L"3 - пополнить товары\n";
@@ -96,7 +97,7 @@ void SuperAdminMenu() {
 			ChangePrice();
 		}
 		else if (choose == L"6") {
-
+			ChangeStorage();
 		}
 		else if (choose == L"7") {
 
