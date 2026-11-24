@@ -2,8 +2,6 @@
 #define _AUTHORIZATION_HPP_
 
 #include <Windows.h>
-#include "ServiceFunctions.hpp"
-#include "Accounts.hpp"
 #include "Storage.hpp"
 
 void Start();
