@@ -5,11 +5,12 @@
 #include <Windows.h>
 #include <iomanip>
 #include <cwctype>
+#include <unordered_set>
 
 void GetLine(std::wstring& str);
 
 bool IsNumber(const std::wstring& str);
-bool IsNotSame(std::wstring& chooseName, std::wstring*nameArr, size_t nameArrSize);
+bool IsNotSame(const std::wstring& chooseName, std::wstring*nameArr, size_t nameArrSize);
 inline void Err() {
 	std::wcout << L"Некорректный ввод\n\n";
 	Sleep(1500);
