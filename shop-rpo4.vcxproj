@@ -142,6 +142,7 @@
   <ItemGroup>
     <ClCompile Include="Accounts.cpp" />
     <ClCompile Include="Authorization.cpp" />
+    <ClCompile Include="Sellings.cpp" />
     <ClCompile Include="ServiceFunctions.cpp" />
     <ClCompile Include="shop-rpo4.cpp" />
     <ClCompile Include="Storage.cpp" />
