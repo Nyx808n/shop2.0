@@ -15,6 +15,7 @@ inline void Err() {
 	std::wcout << L"Некорректный ввод\n\n";
 	Sleep(1500);
 }
+int IsNotSame(const int &id, size_t* idArrCheck, size_t idArrSize);
 
 template<typename ArrType>
 void FillArray(ArrType* dynamiArr, ArrType* staticArr, size_t commonSize) {

@@ -83,10 +83,10 @@ void SuperAdminMenu() {
 		GetLine(choose);
 
 		if (choose == L"1") {
-
+			Selling();
 		}
 		else if (choose == L"2") {
-			ShowStorage();
+			ShowStorage(); system("pause");
 		}
 		else if (choose == L"3") {
 			AddProduct();

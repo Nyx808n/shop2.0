@@ -3,6 +3,7 @@
 
 #include <Windows.h>
 #include "Storage.hpp"
+#include "Sellings.hpp"
 
 void Start();
 bool Login();
