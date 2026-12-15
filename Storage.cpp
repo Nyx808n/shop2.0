@@ -6,6 +6,7 @@ std::wstring* nameArr = nullptr;
 size_t* countArr = nullptr;
 double* priceArr = nullptr;
 bool IsStorageCreated = false;
+
 size_t maxStorageSize = 2350;
 size_t currentStorageSize = 0;
 double maxPrice = 10000000;
@@ -151,7 +152,7 @@ void AddProduct() {
 						while (true)
 						{
 							system("cls");
-							std::wcout << nameArr[id] << L"\t" << countArr << L"---->"
+							std::wcout << nameArr[id] << L"\t" << countArr[id] << L"---->"
 								<< countArr[id] + count << L"\n\n";
 							std::wcout << L"Подтвердить?\n1 - Да\n2 - Нет\n\nВвод: ";
 							GetLine(choose);
@@ -216,7 +217,7 @@ void RemoveProduct()
 						while (true)
 						{
 							system("cls");
-							std::wcout << nameArr[id] << L"\t" << countArr << L"---->"
+							std::wcout << nameArr[id] << L"\t" << countArr[id] << L"---->"
 								<< countArr[id] - count << L"\n\n";
 							std::wcout << L"Подтвердить?\n1 - Да\n2 - Нет\n\nВвод: ";
 							GetLine(choose);
@@ -591,6 +592,50 @@ void DeleteProduct()
 }
 
 void ChangeStorageLimits() {
-	std::wcout << L"\n\n в процессе разработки\n\n";
-	Sleep(1500);
+	std::wstring chooseSize, choose;
+	size_t size = 0;
+
+	while (true)
+	{
+		system("cls");
+		if (currentStatus != L"SuperAdmin")
+		{
+			std::wcout << L"У вас недостаточно полномочий\n\n";
+			Sleep(1200);
+			return;
+		}
+		std::wcout << L"Текущий размер склада: " << maxStorageSize << L"\n\n";
+		std::wcout << L"Введите новый размер склада или \"exit\" для выхода: ";
+		GetLine(chooseSize);
+		if (chooseSize == L"exit" || chooseSize == L"Exit")
+		{
+			std::wcout << L"Отмена изменения размера склада\n\n";
+			Sleep(1500);
+			return;
+		}
+		if (IsNumber(chooseSize))
+		{
+			size = std::stoull(chooseSize);
+			if (size < currentStorageSize || size > 100000)
+			{
+				Err();
+			}
+			else
+			{
+				std::wcout << L"Введите пароль для подтверждения: ";
+				GetLine(choose);
+				if (choose == passArr[0])
+				{
+					maxStorageSize = size;
+					std::wcout << L"Успешно\n";
+					Sleep(1200);
+					return;
+				}
+				else
+				{
+					Err();
+				}
+			}
+		}
+	}
 }

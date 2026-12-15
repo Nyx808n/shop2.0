@@ -30,6 +30,7 @@ void CreateSet();
 bool CheckPass(const std::wstring& pass);
 void ChangePass();
 void ChangeStatus();
+void ChangeFine();
 void DeleteAccount();
 
 #endif //!_ACCOUNTS_HPP_

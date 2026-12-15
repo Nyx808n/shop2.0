@@ -73,7 +73,7 @@ void ChangeAccounts()
 		std::wcout << L"2 - показать всех сотрудников\n";
 		std::wcout << L"3 - изменить пароль\n";
 		std::wcout << L"4 - изменить уровень доступа\n";
-		std::wcout << L"5 - редактировать премии и штрафы сотрудников\n";
+		std::wcout << L"5 - редактировать штрафы сотрудников\n";
 		std::wcout << L"6 - удалить аккаунт\n";
 		std::wcout << L"0 - выход\n\n";
 		std::wcout << L"Ввод: ";
@@ -93,10 +93,10 @@ void ChangeAccounts()
 			ChangeStatus();
 		}
 		else if (choose == L"5") {
-
+			ChangeFine();
 		}
 		else if (choose == L"6") {
-
+			DeleteAccount();
 		}
 		else if (choose == L"0") {
 			std::wcout << L"Редактирование учетных записей сотрудников закончено";
@@ -488,6 +488,59 @@ void ChangeStatus()
 					}
 					else {
 						Err();
+					}
+				}
+			}
+		}
+	}
+}
+
+void ChangeFine()
+{
+	std::wstring chooseId, chooseFine, choose;
+	int id = 0;
+	double fine = 0.0;
+
+	while (true)
+	{
+		if (currentStatus != L"SuperAdmin")
+		{
+			std::wcout << L"У вас недостаточно полномочий\n\n";
+			Sleep(1200);
+			return;
+		}
+		ShowUsers(1);
+		std::wcout << L"Введите ID пользователя или \"exit\" для выхода: ";
+		GetLine(chooseId);
+		if (chooseId == L"exit" || chooseId == L"Exit")
+		{
+			std::wcout << L"Отмена штрафа\n\n";
+			Sleep(1500);
+			return;
+		}
+		if (IsNumber(chooseId))
+		{
+			id = std::stoi(chooseId);
+			if (id < 1 || id > userSize - 1)
+			{
+				Err();
+			}
+			else
+			{
+				std::wcout << L"Введите сумму штрафа: ";
+				GetLine(chooseFine);
+				if (IsNumber(chooseFine))
+				{
+					fine = std::stod(chooseFine);
+					if (fine < 0 && fine > 35000 - fineArr[id])
+					{
+						Err();
+					}
+					else
+					{
+						fineArr[id] += fine;
+						std::wcout << L"Штраф успешно выдан\n";
+						Sleep(1200);
 					}
 				}
 			}

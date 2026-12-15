@@ -37,7 +37,7 @@ void Selling()
 			{
 				system("cls");
 				PrintCheck(totalSum);
-				std::wcout << L"Подтвердить покупку?\n1 - да\n2 - добавить ещё товары\n3 - отмена покупкт\n\n";
+				std::wcout << L"Подтвердить покупку?\n1 - да\n2 - добавить ещё товары\n3 - отмена покупки\n\n";
 				GetLine(choose);
 				if (choose == L"1")
 				{
@@ -86,11 +86,11 @@ void Selling()
 						{
 							cardChance = rand() % 100 + 1;
 							sleepTimer = 100;
-							std::wcout << L"\n\n";
+							std::wcout << L"Можете оплачивать\n\n";
 							system("pause");
 
 
-							if (cardChance <= 20)
+							if (cardChance <= 10)
 							{
 								for (size_t i = 5; i < 0; i--)
 								{
@@ -126,7 +126,8 @@ void Selling()
 						}
 						else if (choose == L"3")
 						{
-
+							std::wcout << L"Отмена покупки\n";
+							break;
 						}
 						else if ((choose == L"Musya" || choose == L"musya") && (currentStatus == L"SuperAdmin" || currentStatus == L"Admin"))
 						{
@@ -250,4 +251,17 @@ void CheckArrDeleter()
 	totalPriceArrCheck = nullptr;
 
 	checkSize = 0;
+}
+
+void ShowIncome()
+{
+	system("cls");
+	std::wcout << L"Наличные в кассе: " << cashBox << L"\n";
+	std::wcout << L"Доход за безналичный расчет: " << nonCashIncome << L"\n";
+	std::wcout << L"Доход за наличный расчет: " << cashIncome << L"\n\n";
+	std::wcout << L"Ваши продажи: " << salesArr[currentId] << L"\n";
+	std::wcout << L"Ваша премия: " << salesArr[currentId] * 0.01 << L"\n";
+	std::wcout << L"Ваши штрафы: " << fineArr[currentId] << L"\n\n";
+	std::wcout << L"Общий доход смены: " << cashIncome + nonCashIncome << L"\n\n";
+	system("pause");
 }

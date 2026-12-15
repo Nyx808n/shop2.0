@@ -17,4 +17,6 @@ extern double cashBox;
 void Selling();
 void PrintCheck(const double& totalSum);
 void CheckArrDeleter();
+void ShowIncome();
+
 #endif //!_SELLINGS_HPP_

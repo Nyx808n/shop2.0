@@ -10,5 +10,6 @@ bool Login();
 void SuperAdminMenu();
 void AdminMenu();
 void UserMenu();
+bool Logout();
 
 #endif //!_AUTHORIZATION_HPP_
